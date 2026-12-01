@@ -1,5 +1,8 @@
-from app.core.config import get_settings
+from app.services.ingestion import load_file, chunk_documents
 
-settings = get_settings()
+from pathlib import Path
 
-print(settings.app_name)
+docs = load_file(Path("data/company_it_handbook.md"))
+docs = chunk_documents(docs)
+
+print(len(docs))
