@@ -2,7 +2,7 @@
 
 from functools import lru_cache #to store the result of any function inside a memomry
 from pathlib import Path 
-from pydantic_settings import BaseSettings, SettingConfigDict #(loads env variables, settings kaha se load hongi)
+from pydantic_settings import BaseSettings, SettingsConfigDict #(loads env variables, settings kaha se load hongi)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
@@ -24,4 +24,9 @@ class Settings(BaseSettings):
     sample_kb_dir: str = str(BASE_DIR / "data" / "sample_kb")
 
     model_config = SettingsConfigDict(env_file=str(BASE_DIR / ".env"), extra="ignore")
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
 
