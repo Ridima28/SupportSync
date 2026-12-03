@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     pinecone_api_key: str = "PINECONE_API_KEY"
     pinecone_index_name: str = "fde-it-support-rag"
     pinecone_namespace: str = "company-it-kb"
-    embedding_model: str = "text-embedding-3-small"
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
     top_k: int = 4
     max_retries: int = 1
     admin_api_key: str = "change-me"

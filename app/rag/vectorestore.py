@@ -1,6 +1,6 @@
 import time
 from pinecone import Pinecone , ServerlessSpec
-from langchain_openai import OpenAIEmbeddings
+from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_pinecone import PineconeVectorStore
 from app.core.config import get_settings
 
@@ -12,7 +12,7 @@ _vectorstore = None
 
 
 EMBEDDING_DIMENSIONS = {
-    "text-embedding-3-small": 1536,
+    "BAAI/bge-small-en-v1.5": 384
     "text-embedding-3-large": 3072,
     "text-embedding-ada-002": 1536,
     "all-minilm-l6-v2": 384,
@@ -50,7 +50,7 @@ def get_embeddings():
     if _embeddings is None:
         _embeddings = OpenAIEmbeddings(
             model=settings.embedding_model,
-            api_key=settings.openai_api_key
+            
         )
 
     return _embeddings
