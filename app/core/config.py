@@ -9,10 +9,11 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     app_name: str= "AGENT-AI"
     app_env: str = 'development'
-    groq_api_key: str = ""
-    groq_model: str = "your_supported_groq_model"
-    tavily_api_key: str = ""
-    pinecone_api_key: str = ""
+    groq_api_key: str = "GROQ_API_KEY"
+    openai_api_key: str = "OPENAI_API_KEY"
+    groq_model: str = "openai/gpt-oss-20b"
+    tavily_api_key: str = "TAVILY_API_KEY"
+    pinecone_api_key: str = "PINECONE_API_KEY"
     pinecone_index_name: str = "fde-it-support-rag"
     pinecone_namespace: str = "company-it-kb"
     embedding_model: str = "text-embedding-3-small"
