@@ -14,8 +14,6 @@ langchain-text-splitters==1.1.2
 langchain_groq
 langchain_huggingface
 
-sentence_transformers
-
 pinecone==7.3.0
 openai==3.3.1
 
