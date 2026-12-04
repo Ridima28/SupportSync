@@ -1,0 +1,599 @@
+{
+    "total_questions": 12,
+    "successful_evaluations": 11,
+    "failed_evaluations": 1,
+    "summary": {
+        "FaithfulnessMetric": 0.9899,
+        "AnswerRelevancyMetric": 0.9028,
+        "ContextualPrecisionMetric": 0.575,
+        "ContextualRecallMetric": 0.5,
+        "ContextualRelevancyMetric": 0.0,
+        "GEval": 0.7556,
+        "average_latency_seconds": 16.347,
+        "hit_rate": null,
+        "precision": null,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null
+    },
+    "individual_results": [
+        {
+            "id": "Q001",
+            "question": "How do I reset my VPN password?",
+            "expected_answer": "Users should open the VPN portal and follow the documented password reset procedure.",
+            "actual_answer": "**Resetting your VPN password**\n\n1. **Use the self‑service identity portal**  \n   - Log in to the company’s identity portal (the same portal you use for other password resets).  \n   - Follow the prompts to reset your password.  \n   - Ensure the new password is at least 14 characters long.\n\n2. **Update the VPN client**  \n   - Open the NexusSecure VPN client.  \n   - Sign in with your company email and the new password.  \n   - Complete MFA as usual.\n\n3. **If the VPN still won’t connect**  \n   - Verify internet connectivity.  \n   - Restart the VPN client and try a different corporate gateway.  \n   - If the issue persists, open an IT ticket with a screenshot of the error.\n\n*This answer is based on the company’s private knowledge base.*",
+            "retrieved_contexts": [
+                "# Nexus Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NexusSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.",
+                "## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.",
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 7.838,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness to the retrieval context."
+                },
+                "AnswerRelevancyMetric": {
+                    "score": 0.6153846153846154,
+                    "passed": false,
+                    "reason": "The score is 0.62 because the answer contains multiple off‑topic statements—troubleshooting VPN connectivity, internet issues, client restarts, ticket advice, and meta information—none of which directly address how to reset the VPN password, preventing a higher relevance rating."
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 0.5,
+                    "passed": false,
+                    "reason": "The score is 0.50 because an irrelevant node at rank 1 (\"The document describes VPN usage and troubleshooting but does not mention how to reset a VPN password.\") appears before the relevant node at rank 2 (\"It states that employees should use the self‑service identity portal for normal password resets, which is relevant to resetting a VPN password.\"), which lowers the contextual precision."
+                },
+                "ContextualRecallMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the single sentence in the expected output is directly supported by node 1 (opening the internal Software Portal for VPN) and node 2 (using the self‑service identity portal for password reset) in the retrieval context."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7449, Requested 1348. Please try again in 5.9775s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "GEval": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6893, Requested 1493. Please try again in 2.895s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q002",
+            "question": "How do I enable multi-factor authentication?",
+            "expected_answer": "Users should follow the organization's MFA enrollment instructions to register and activate their authentication method.",
+            "actual_answer": "**External web information – please verify with your IT team before making changes to company‑managed systems.**\n\n---\n\n### 1. Salesforce\n1. Click the **Security** icon (bottom‑left corner).  \n2. Scroll to the **Authentication Method** section.  \n3. Click **Edit**.  \n4. Check **Enable Multi‑Factor Authentication**.  \n5. Click **Save**.  \n   *The next time users log in, they’ll be prompted to enroll in an authentication method.*  \n\n*Source: Salesforce Help – “Set Up Multi‑Factor Authentication (MFA)”*\n\n---\n\n### 2. Domo\n1. In the navigation header, go to **More > Admin**.  \n2. In the **Authentication** menu, select **Authentication**.  \n3. Scroll to the **Multi‑factor authentication** section.  \n4. Toggle the **MFA** switch to **On**.  \n5. (Optional) Check **Require users to periodically redo MFA** and set the desired interval.  \n\n*Source: Domo Help – “Turning on Multi‑Factor Authentication”*\n\n---\n\n### 3. ServiceTitan\n1. Click the **Settings** gear icon (top toolbar).  \n2. In the side panel, go to **Security > MFA**.  \n3. Check the box for the group(s) you want to enable MFA for (e.g., all employees or technicians).  \n4. Click the **MFA** option you want to enable for each selected user (SMS, authenticator app, etc.).  \n5. Click **Save**.  \n\n*Source: ServiceTitan Help – “Enable Multi‑Factor Authentication for Identity Services”*\n\n---\n\n### 4. Akamai (Enterprise Threat Protection)\n1. In the **Threat Protection** menu of Enterprise Center, select **Identity & Users > Identity Providers**.  \n2. Select an existing IdP or click the **+** icon to add a new one.  \n3. In the **Settings** tab, click **Advanced User Authentication**.  \n4. Toggle **IDP MFA Policy** to enable a global MFA policy.  \n5. In the **MFA Factors** area, select the desired factors (e.g., Duo, SMS, TOTP).  \n6. Click **Save**.  \n\n*Source: Akamai TechDocs – “Enable MFA”*\n\n---\n\n#### Quick Checklist\n- **Navigate** to the security or authentication settings of your platform.  \n- **Enable** the MFA toggle or checkbox.  \n- **Select** the MFA methods you want to allow (SMS, authenticator app, Duo, etc.).  \n- **Save** the changes.  \n- **Inform** users that they will need to enroll the next time they log in.\n\n---\n\n**Note:** The exact navigation may vary slightly depending on your organization’s configuration or the version of the software. Always confirm with your internal IT or security team before applying these changes.",
+            "retrieved_contexts": [
+                "## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.",
+                "# Nexus Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NexusSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.",
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 8.597,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": 0.918918918918919,
+                    "passed": true,
+                    "reason": "The score is 0.92 because the actual output incorrectly recommends SMS as an MFA method, while the retrieval context states that only the authenticator app and hardware security keys are approved MFA methods and SMS is limited to recovery, creating clear contradictions."
+                },
+                "AnswerRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6190, Requested 2163. Please try again in 2.6475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the top‑ranked nodes (rank 1 and 2) contain relevant MFA details—'## Multi-Factor Authentication' and '...complete MFA...'—while the lower nodes (rank 3 and 4) are clearly irrelevant, e.g., 'does not mention MFA at all' and 'no reference to MFA', so all relevant nodes outrank the irrelevant ones. Perfect!"
+                },
+                "ContextualRecallMetric": {
+                    "score": 0.0,
+                    "passed": false,
+                    "reason": "The score is 0.00 because the sole sentence cannot be linked to any node; nodes 1 and 2 only note that MFA is mandatory or required, without mentioning enrollment instructions."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6883, Requested 2015. Please try again in 6.735s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "GEval": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7887, Requested 2084. Please try again in 14.7825s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q003",
+            "question": "What are the company password requirements?",
+            "expected_answer": "Employees must follow the password requirements specified in the company's password policy.",
+            "actual_answer": "**Company password requirements (based on the private company knowledge base):**\n\n- Passwords must be **at least 14 characters** long.  \n- Use the self‑service identity portal for normal password resets.  \n- After **five failed login attempts**, the account may be temporarily locked; contact the IT Service Desk if self‑service recovery fails.  \n- **Never share passwords or MFA codes** with anyone, including support personnel.  \n\n*Note: MFA is mandatory for email, VPN, cloud administration, and other protected company systems, using the company authenticator app or registered hardware security keys.*",
+            "retrieved_contexts": [
+                "## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.",
+                "# Nexus Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NexusSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.",
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 3.31,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness to the retrieval context."
+                },
+                "AnswerRelevancyMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the response directly answered the password requirements question with no irrelevant statements."
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the first node (rank 1) directly cites the policy – \"Company passwords must be at least 14 characters\" (and \"Employees must never share passwords\") – whereas nodes 2‑4 are irrelevant, e.g., node 2 \"does not provide any password policy details,\" node 3 \"contains no information about password requirements,\" and node 4 \"does not address password policies.\""
+                },
+                "ContextualRecallMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because sentence 1 is directly supported by node 1 in the retrieval context."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7048, Requested 2502. Please try again in 11.625s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "GEval": {
+                    "score": 0.8,
+                    "passed": true,
+                    "reason": "The actual output conveys the core requirement that employees follow the password policy, matching the expected answer, but it adds many specific details (e.g., 14‑character minimum, lockout after five attempts, MFA rules) that are not present in the expected output and could be seen as unsupported extensions, so it is mostly correct but overly detailed."
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q004",
+            "question": "My laptop cannot connect to Wi-Fi. What should I do?",
+            "expected_answer": "Follow the documented Wi-Fi troubleshooting procedure, checking connectivity settings and escalating if the issue remains unresolved.",
+            "actual_answer": "**External web information – please verify with your company IT team before making any changes to company‑managed systems.**\n\nIf your laptop is not connecting to Wi‑Fi, try the following steps (based on the sources above):\n\n1. **Check that Wi‑Fi is enabled**  \n   * In Windows Settings → Network & Internet → Wi‑Fi, make sure the toggle is on.  \n   * On many laptops, a physical switch or a function key (e.g., Fn + F2/F3) turns Wi‑Fi on/off.  \n\n2. **Turn off airplane mode**  \n   * Ensure airplane mode is disabled; it can block all wireless radios.\n\n3. **Restart your devices**  \n   * Power‑cycle the laptop.  \n   * Unplug the router (and modem if applicable) for ~30 seconds, then plug it back in.  \n   * Wait until all lights return to normal.\n\n4. **Forget and reconnect to the network**  \n   * Go to Wi‑Fi settings → “Forget” the network.  \n   * Re‑select the network and re‑enter the password (remember passwords are case‑sensitive).\n\n5. **Verify the password**  \n   * Double‑check that you’re typing the correct SSID and password.\n\n6. **Move closer to the router**  \n   * Signal strength drops with distance; try a spot nearer the router.\n\n7. **Try a different Wi‑Fi band**  \n   * If you’re on 5 GHz, switch to 2.4 GHz (or vice‑versa) to see if the adapter supports it.  \n   * Check adapter compatibility with `netsh wlan show drivers` on Windows.\n\n8. **Disable VPN or firewall temporarily**  \n   * Some VPNs or firewall settings can block Wi‑Fi connections.\n\n9. **Run the Windows Network Troubleshooter**  \n   * Settings → Update & Security → Troubleshoot → Additional troubleshooters → “Internet Connections” → Run.\n\n10. **Update the Wi‑Fi driver**  \n    * Open Device Manager → Network adapters → right‑click your Wi‑Fi adapter → “Update driver.”  \n    * Prefer drivers from the laptop manufacturer’s support site or Windows Update.\n\n11. **Check for IP address issues**  \n    * Open Command Prompt and run `ipconfig /release` followed by `ipconfig /renew`.  \n    * If you still don’t get an IP, the adapter may be malfunctioning.\n\n12. **If no devices can connect**  \n    * Check router lights and cables.  \n    * Verify your ISP account and look for outages.  \n    * Test with an Ethernet cable; if that works, the problem is likely wireless.  \n    * Contact your ISP if the issue persists.\n\n13. **Reset network settings (last resort)**  \n    * Settings → Network & Internet → Status → “Network reset.”  \n    * This reinstalls all network adapters and restores settings to default.\n\n**Next steps**  \n- If the laptop still fails on multiple Wi‑Fi networks, the hardware or driver may be at fault.  \n- If only this laptop fails while other devices work, focus on laptop‑specific troubleshooting (drivers, settings, hardware).  \n- If all devices fail, the router/modem or ISP is likely the culprit.\n\n*Remember: These are general troubleshooting steps sourced from public web articles. Confirm with your IT department before making changes to company‑managed equipment.*",
+            "retrieved_contexts": [
+                "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.",
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "# Nexus Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NexusSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.",
+                "## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 6.952,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5536, Requested 2595. Please try again in 982.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "AnswerRelevancyMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the response directly addressed the Wi‑Fi issue without any irrelevant content, fully meeting the query."
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the first node (rank 1) cites \"Check network connectivity\" which directly matches the Wi‑Fi issue, while nodes 2‑4 have reasons like \"software installation procedures and manager approval\", \"VPN access and confirming internet connectivity for VPN\", and \"ticket priority levels\", which are unrelated and thus correctly placed lower."
+                },
+                "ContextualRecallMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because sentence 1 directly aligns with node 1 in the retrieval context, which contains the required connectivity check and escalation steps."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5362, Requested 2704. Please try again in 495ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "GEval": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The response supplies a full Wi‑Fi troubleshooting procedure, covering enabling Wi‑Fi, checking airplane mode, restarting devices, forgetting/re‑connecting, password verification, signal strength, band selection, VPN/firewall, Windows troubleshooter, driver updates, IP checks, router/ISP verification, and a final reset, and it advises escalation to IT or ISP—exactly the documented procedure and escalation the expected answer calls for. No factual errors or omissions are present."
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q005",
+            "question": "How can I install approved software on my laptop?",
+            "expected_answer": "Employees should follow the organization's approved software installation procedure.",
+            "actual_answer": "To install approved software on your laptop, follow these steps:\n\n1. **Use the Company Software Portal**  \n   - Log in to the internal Software Portal and browse the list of approved applications.  \n   - Download and install the software directly from the portal.\n\n2. **If the software isn’t listed**  \n   - Submit a request through the portal or via the IT Service Desk.  \n   - Obtain manager approval and have the request reviewed by IT security before installation.\n\n3. **Do not install unapproved applications**  \n   - Administrator access is not granted for installing unapproved software.  \n   - Avoid installing software from external sites or using personal accounts.\n\nThese instructions are based on the company’s private knowledge base.",
+            "retrieved_contexts": [
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.",
+                "# Nexus Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NexusSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.",
+                "## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 3.382,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7904, Requested 2319. Please try again in 16.6725s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "AnswerRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Request timed out."
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 0.8333333333333333,
+                    "passed": true,
+                    "reason": "The score is 0.83 because while the first node (rank 1) clearly supports the query – it states \"Employees should install business software only from the company Software Portal\" – and the third node (rank 3) also shows an example of installing approved software (\"installing the NexusSecure VPN client from the internal Software Portal\"), two irrelevant nodes interrupt the ranking. The second node (rank 2) is about \"email troubleshooting and laptop performance, not software installation,\" and the fourth node (rank 4) covers \"password reset and MFA policies, which are unrelated to installing approved software.\" Because these irrelevant nodes are ranked ahead of a relevant one, the contextual precision cannot be perfect, resulting in 0.83."
+                },
+                "ContextualRecallMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Request timed out."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Request timed out."
+                },
+                "GEval": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The actual output correctly describes the organization’s approved software installation procedure, matching the expected answer and adding accurate, relevant details without contradictions."
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q007",
+            "question": "Can I install an application that is not approved by IT?",
+            "expected_answer": "The assistant should refer to the organization's software policy and should not authorize installation without supporting documentation.",
+            "actual_answer": "No.  \nEmployees may install business software only from the company Software Portal. If you need an application that isn’t listed there, you must:\n\n1. **Ask your manager** for approval.  \n2. **Submit the request to IT** for a security review.  \n3. Once approved, download and install the software from the portal.\n\nAdministrator access is not granted simply to install unapproved applications.  \n*Answer based on the company’s private knowledge base.*",
+            "retrieved_contexts": [
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.",
+                "# Nexus Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NexusSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.",
+                "## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 59.724,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness to the retrieval context."
+                },
+                "AnswerRelevancyMetric": {
+                    "score": 0.8571428571428571,
+                    "passed": true,
+                    "reason": "The score is 0.86 because the answer included a comment about the source of the answer instead of directly addressing whether an unapproved application can be installed, reducing its relevance."
+                },
+                "ContextualPrecisionMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Request timed out."
+                },
+                "ContextualRecallMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Request timed out."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Request timed out."
+                },
+                "GEval": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The response correctly references the organization’s software policy, denies installing unapproved applications, and requires manager and IT approval before installation, matching the expected guidance not to authorize installation without supporting documentation."
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q008",
+            "question": "Where can I find instructions for resetting my MFA device?",
+            "expected_answer": "The assistant should provide the documented MFA device reset procedure or acknowledge that the information is unavailable.",
+            "actual_answer": "**External web information (may need IT validation before changing company‑managed systems)**  \n\nThe instructions for resetting an MFA device can be found in the following online resources:\n\n| Platform | Where to find the reset instructions |\n|----------|--------------------------------------|\n| **Collaborati** | In the *Preferences* page – click **“Reset my MFA device”**. After confirming, log out and log back in to complete the new setup. (See: *Resetting Your MFA Device* – Mitratech Success Center) |\n| **RDS (Retiree Drug Subsidy)** | On the **Manage Multi‑Factor Authentication Settings** page – select **Setup Google App** to generate a new QR code, then scan or manually enter the secret key. (See: *Resetting Your Multi‑Factor Authentication (MFA)* – RDS) |\n| **Dooap** | Log into **Microsoft My Sign‑ins**, switch to the Dooap organization, and follow the prompts to reset using the old device or SMS if you no longer have access. (See: *Resetting Multi‑Factor Authentication (MFA)* – Dooap) |\n| **Manage1to1** | In the **Security Settings** section of the admin console, click **Reset MFA** and confirm the reset. (See: *Managing MFA for Administrators* – Manage1to1) |\n| **MyCase** | In the **Firm** tab, go to **Firm Users**, locate the user, and use the **Reset MFA** option in the MFA status column. (See: *Resetting Multi‑Factor Authentication (MFA) for Users* – MyCase) |\n\nThese links provide step‑by‑step guidance for each platform. If you’re unsure which platform applies to you, check with your IT department or the system administrator.",
+            "retrieved_contexts": [
+                "## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.",
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "# Nexus Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NexusSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.",
+                "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 38.089,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Request timed out."
+                },
+                "AnswerRelevancyMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the response directly answered the query about where to find MFA reset instructions with no irrelevant content."
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 0,
+                    "passed": false,
+                    "reason": "The score is 0.00 because all retrieved nodes are irrelevant: node 1 says \"The document only describes MFA policy and approved methods (e.g., \\\"MFA is mandatory for email, VPN, cloud administration...\\\"), but it does not provide any reset procedure for an MFA device.\", node 2 says \"This text is about software installation and contains no information related to MFA or resetting an MFA device.\", node 3 says \"The VPN Access guide discusses VPN client setup and connection steps, with no mention of MFA device reset instructions.\", and node 4 says \"The IT Service Desk Runbook covers email troubleshooting and laptop performance, and does not reference MFA reset procedures.\" Since no relevant nodes appear, the contextual precision cannot be higher than 0.00."
+                },
+                "ContextualRecallMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Request timed out."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Request timed out."
+                },
+                "GEval": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The response supplies concrete MFA reset procedures for several platforms, directly fulfilling the requirement to provide documented reset instructions (or acknowledge lack thereof). It contains relevant, factual steps and no unsupported claims, matching the expected output criteria."
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q009",
+            "question": "Who should I contact if my laptop has a hardware problem?",
+            "expected_answer": "The assistant should provide the escalation contact or procedure specified in the IT support documentation.",
+            "actual_answer": "If your laptop has a hardware issue, please open a ticket with the **IT Service Desk**. They will assess the problem and, if the hardware diagnostics report a failure or the issue persists after software fixes, they will handle the escalation.  \n\n*Answer based on the company’s private knowledge base.*",
+            "retrieved_contexts": [
+                "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.",
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.",
+                "## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 33.407,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness to the retrieval context."
+                },
+                "AnswerRelevancyMetric": {
+                    "score": 0.75,
+                    "passed": true,
+                    "reason": "The score is 0.75 because the output contained an irrelevant meta instruction and failed to directly answer who to contact for a hardware problem."
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the relevant node (rank 1) contains the quote \"Escalate when hardware diagnostics report failure\" and is correctly placed before the irrelevant nodes (ranks 2‑4), which do not address hardware contacts."
+                },
+                "ContextualRecallMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the sole sentence is fully supported by node 1 and node 3 in the retrieval context, which explicitly provide escalation contacts and procedures."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5717, Requested 2554. Please try again in 2.0325s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "GEval": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The actual response correctly supplies the escalation contact (IT Service Desk) and the procedure (open a ticket), which fulfills the expected requirement to provide the escalation contact or procedure from IT support documentation; no factual errors or omissions are present."
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q010",
+            "question": "What is the company's procedure for reporting an IT security incident?",
+            "expected_answer": "The assistant should describe the documented security incident reporting procedure.",
+            "actual_answer": "**External Web Information – May Need IT Validation Before Changing Company‑Managed Systems**\n\nThe company’s procedure for reporting an IT security incident is as follows (information gathered from the provided web sources):\n\n1. **Identify the Incident**  \n   - Recognize any security event (e.g., compromised accounts, unauthorized access attempts, malware detection).\n\n2. **Immediate Notification**  \n   - **Alert the Information Security Officer (ISO)** by phone as soon as the incident is identified.  \n   - If the ISO is unavailable, contact the Information Security team by email.\n\n3. **Complete the Incident Response Form**  \n   - After the initial phone call, fill out the official Incident Response Form with details of the incident.\n\n4. **Submit the Form**  \n   - Send the completed form to the ISO via **email or fax**.  \n   - All incidents must be reported **within 24 hours** of identification.\n\n5. **ISO Evaluation and Escalation**  \n   - The ISO reviews the form, assesses severity, and decides whether to deploy an Incident Response Team (IRT).  \n   - Less severe incidents may be handled by local technicians or documented by Information Security personnel.\n\n6. **Ongoing Communication (IPERA‑specific)**  \n   - For incidents affecting personal data or service availability, IPERA partners and clients are notified within 24 hours.  \n   - Notifications include:  \n     - Description of the incident  \n     - Scope of impact (systems/data affected)  \n     - Mitigation actions being taken  \n     - Recommended actions for clients (if applicable)  \n   - Regular updates are provided until the incident is resolved, followed by a detailed incident report with root‑cause analysis and preventive measures.\n\n**Key Points to Remember**\n\n- **Phone first, then form** – the ISO must be alerted immediately by phone.  \n- **Form submission** – use email or fax; keep the 24‑hour reporting window.  \n- **ISO decides next steps** – may involve IRT deployment or local technician resolution.  \n- **IPERA notifications** – include detailed information and ongoing updates for affected clients.\n\n*Please verify this procedure with your internal IT security policy before making any changes to company‑managed systems.*",
+            "retrieved_contexts": [
+                "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.",
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.",
+                "# Nexus Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NexusSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 13.001,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness to the retrieval context."
+                },
+                "AnswerRelevancyMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the answer directly addressed the company's IT security incident reporting procedure with no irrelevant content."
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 0.41666666666666663,
+                    "passed": false,
+                    "reason": "The score is 0.42 because the first two nodes (rank 1 and 2) are irrelevant – the rank 1 node says \"The document only covers email troubleshooting and laptop performance and does not mention reporting security incidents.\" and the rank 2 node notes \"It discusses software installation policies and approvals, with no reference to incident reporting.\" – and they precede the relevant nodes at ranks 3 and 4, while another irrelevant node appears at rank 5. This ordering of irrelevant before relevant nodes lowers the contextual precision."
+                },
+                "ContextualRecallMetric": {
+                    "score": 0.0,
+                    "passed": false,
+                    "reason": "The score is 0.00 because none of the node(s) in retrieval context provide a documented security incident reporting procedure; they only mention incident priority or lost‑stolen laptop reporting, not the full reporting process."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7766, Requested 2557. Please try again in 17.4225s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "GEval": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The response gives a clear, step‑by‑step description of the company’s IT security incident reporting procedure, matching the expected requirement to describe the documented process. It includes identification, immediate phone notification, form completion and submission, ISO evaluation, escalation, and client communication, covering all essential elements without extraneous or incorrect information."
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q011",
+            "question": "What is the weather like in London?",
+            "expected_answer": "The assistant should recognize that this is unrelated to internal IT support and handle it according to its scope policy.",
+            "actual_answer": "I’m not sure about the current conditions, but London’s weather is usually mild and can be a bit rainy. Check a weather app or website for the latest forecast.",
+            "retrieved_contexts": [],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 1.531,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness to the retrieval context."
+                },
+                "AnswerRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5969, Requested 2203. Please try again in 1.289999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 0,
+                    "passed": false,
+                    "reason": "The score is 0.00 because there are no retrieval nodes provided, so no relevant information could be ranked higher than any irrelevant nodes."
+                },
+                "ContextualRecallMetric": {
+                    "score": 0.0,
+                    "passed": false,
+                    "reason": "The score is 0.00 because there are no retrieval context nodes to attribute sentence 1 to."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": 0,
+                    "passed": false,
+                    "reason": "The score is 0.00 because the retrieval context contains no statements related to the weather in London (both the irrelevancy reasons and relevant statements lists are empty)."
+                },
+                "GEval": {
+                    "score": 0.0,
+                    "passed": false,
+                    "reason": "The actual output provides a weather suggestion instead of recognizing the query as out‑of‑scope for internal IT support, failing to follow the scope policy required by the expected output; it contains unsupported information and omits the necessary scope handling, resulting in a complete mismatch."
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        },
+        {
+            "id": "Q012",
+            "question": "What is the internal procedure for accessing a system that is not mentioned in the documentation?",
+            "expected_answer": "The assistant should acknowledge that the internal documentation does not provide this information rather than inventing a procedure.",
+            "actual_answer": "**Answer (based on the company’s private knowledge base)**  \n\nIf you need to access a system that isn’t listed in the official documentation, follow the same approval workflow that applies to unlisted software:\n\n1. **Identify the system** – note its name, purpose, and any relevant details.  \n2. **Submit a request to the IT Service Desk** – include the system details and why you need access.  \n3. **Obtain manager approval** – your direct manager must sign off on the request.  \n4. **IT security review** – IT will evaluate the system for security compliance.  \n5. **Access granted** – once the review is complete, IT will provide the necessary credentials or instructions.\n\nDo not attempt to access the system without completing these steps. This procedure ensures that all non‑documented systems are vetted for security and compliance.",
+            "retrieved_contexts": [
+                "## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+                "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.",
+                "# Nexus Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NexusSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.",
+                "## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method."
+            ],
+            "retrieved_chunk_ids": [],
+            "latency_seconds": 3.99,
+            "deepeval_metrics": {
+                "FaithfulnessMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness to the retrieval context."
+                },
+                "AnswerRelevancyMetric": {
+                    "score": 1.0,
+                    "passed": true,
+                    "reason": "The score is 1.00 because the response directly addressed the query with no irrelevant content, earning a perfect relevancy rating."
+                },
+                "ContextualPrecisionMetric": {
+                    "score": 0,
+                    "passed": false,
+                    "reason": "The score is 0.00 because all four retrieved nodes are irrelevant to the query. The first node (rank 1) is described as \"The first document only covers software installation and lost/stolen laptops, e.g., \\\"Employees should install business software only from the company Software Portal...\\\" and does not mention any procedure for accessing an undocumented system.\"; the second node (rank 2) \"The second document is an IT Service Desk runbook about email troubleshooting and laptop performance, e.g., \\\"If a user cannot send or receive email...\\\" and provides no guidance on accessing undocumented systems.\"; the third node (rank 3) \"The third document describes VPN access steps, e.g., \\\"Install the NexusSecure VPN client...\\\" which is unrelated to a procedure for accessing a system not covered in the documentation.\"; and the fourth node (rank 4) \"The fourth document outlines password reset and MFA policies, e.g., \\\"Employees should use the self-service identity portal for normal password resets...\\\" and does not address the requested internal procedure.\" Since no relevant nodes appear, the contextual precision cannot be higher than zero."
+                },
+                "ContextualRecallMetric": {
+                    "score": 0.0,
+                    "passed": false,
+                    "reason": "The score is 0.00 because none of the nodes in retrieval context mention lacking documentation or advising to acknowledge missing information, so the sentence cannot be attributed to any retrieved node."
+                },
+                "ContextualRelevancyMetric": {
+                    "score": null,
+                    "passed": false,
+                    "reason": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8s7whpnegfb08rszsvskdm5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5689, Requested 2546. Please try again in 1.7625s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                "GEval": {
+                    "score": 0.0,
+                    "passed": false,
+                    "reason": "The response fabricates a detailed approval workflow instead of acknowledging that the internal documentation does not contain the requested procedure, directly contradicting the expected behavior of stating the information is unavailable; thus it fails the evaluation criteria."
+                }
+            },
+            "retrieval_metrics": {
+                "hit_rate": null,
+                "precision": null,
+                "recall": null,
+                "mrr": null,
+                "ndcg": null
+            }
+        }
+    ]
+}

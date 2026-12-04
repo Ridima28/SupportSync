@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     upload_dir: str = str(BASE_DIR / "uploads")
     sample_kb_dir: str = str(BASE_DIR / "data" / "sample_kb")
 
+    groq_eval_model: str = "llama-3.3-70b-versatile"
     model_config = SettingsConfigDict(env_file=str(BASE_DIR / ".env"), extra="ignore")
 
 

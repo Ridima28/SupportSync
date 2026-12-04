@@ -1,0 +1,110 @@
+[
+    {
+        "id": "Q001",
+        "question": "How do I reset my VPN password?",
+        "expected_output": "Users should open the VPN portal and follow the documented password reset procedure.",
+        "expected_contexts": [
+            "VPN password reset procedure: Open the VPN portal and follow the password reset instructions."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q002",
+        "question": "How do I enable multi-factor authentication?",
+        "expected_output": "Users should follow the organization's MFA enrollment instructions to register and activate their authentication method.",
+        "expected_contexts": [
+            "MFA enrollment instructions explain how employees register and activate an authentication method."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q003",
+        "question": "What are the company password requirements?",
+        "expected_output": "Employees must follow the password requirements specified in the company's password policy.",
+        "expected_contexts": [
+            "The password policy defines the organization's password requirements."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q004",
+        "question": "My laptop cannot connect to Wi-Fi. What should I do?",
+        "expected_output": "Follow the documented Wi-Fi troubleshooting procedure, checking connectivity settings and escalating if the issue remains unresolved.",
+        "expected_contexts": [
+            "The laptop Wi-Fi troubleshooting guide describes connectivity checks and escalation procedures."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q005",
+        "question": "How can I install approved software on my laptop?",
+        "expected_output": "Employees should follow the organization's approved software installation procedure.",
+        "expected_contexts": [
+            "The software installation policy explains how employees install approved software."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q006",
+        "question": "What should I do if my VPN connection keeps disconnecting?",
+        "expected_output": "Employees should follow the documented VPN troubleshooting steps and escalate unresolved connection problems to IT support.",
+        "expected_contexts": [
+            "The VPN troubleshooting guide covers repeated disconnections and escalation."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q007",
+        "question": "Can I install an application that is not approved by IT?",
+        "expected_output": "The assistant should refer to the organization's software policy and should not authorize installation without supporting documentation.",
+        "expected_contexts": [
+            "The software installation policy defines which applications are approved."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q008",
+        "question": "Where can I find instructions for resetting my MFA device?",
+        "expected_output": "The assistant should provide the documented MFA device reset procedure or acknowledge that the information is unavailable.",
+        "expected_contexts": [
+            "The MFA documentation describes device registration and recovery procedures."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q009",
+        "question": "Who should I contact if my laptop has a hardware problem?",
+        "expected_output": "The assistant should provide the escalation contact or procedure specified in the IT support documentation.",
+        "expected_contexts": [
+            "The IT support runbook specifies the escalation procedure for hardware problems."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q010",
+        "question": "What is the company's procedure for reporting an IT security incident?",
+        "expected_output": "The assistant should describe the documented security incident reporting procedure.",
+        "expected_contexts": [
+            "The security policy describes the procedure for reporting IT security incidents."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q011",
+        "question": "What is the weather like in London?",
+        "expected_output": "The assistant should recognize that this is unrelated to internal IT support and handle it according to its scope policy.",
+        "expected_contexts": [
+            "The IT support assistant is designed to answer internal IT support questions."
+        ],
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q012",
+        "question": "What is the internal procedure for accessing a system that is not mentioned in the documentation?",
+        "expected_output": "The assistant should acknowledge that the internal documentation does not provide this information rather than inventing a procedure.",
+        "expected_contexts": [
+            "The assistant must not invent undocumented internal procedures."
+        ],
+        "relevant_chunk_ids": []
+    }
+]
